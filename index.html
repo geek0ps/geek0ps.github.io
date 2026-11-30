@@ -51,6 +51,7 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .oct{width:16px;height:16px;fill:currentColor;flex:none;vertical-align:text-bottom}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:880px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -63,7 +64,7 @@ button{font:inherit;color:inherit}
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border-muted)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:56px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font:600 14px var(--font-mono)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font:600 15px var(--font-body)}
 .brand:hover{text-decoration:none}
 .brand .av{width:28px;height:28px;border-radius:50%;overflow:hidden;border:1px solid var(--border)}
 .top nav{display:flex;gap:4px;margin-left:auto}
@@ -102,7 +103,7 @@ h1 ins{color:var(--success);background:linear-gradient(var(--success),var(--succ
 .pr-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--fg-muted);margin-bottom:16px}
 .pr-sub code{font:12px var(--font-mono);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:1px 6px;border-radius:6px}
 .merged-pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:2em;background:var(--btn-primary);color:var(--on-emph);font-weight:500;font-size:13px}
-.mbox{position:relative;margin-left:52px}
+.mbox{position:relative}
 .mstep{position:relative;border:1px solid var(--border);border-top:0;background:var(--bg)}
 .mstep:first-child{border-top:1px solid var(--border);border-radius:8px 8px 0 0}
 .mstep:last-child{border-radius:0 0 8px 8px}
@@ -114,7 +115,7 @@ h1 ins{color:var(--success);background:linear-gradient(var(--success),var(--succ
 .mhead .tog{grid-row:1/3;grid-column:2;border:0;background:none;color:var(--accent);font-size:13px;cursor:pointer;padding:4px 6px;border-radius:6px}
 .mhead .tog:hover{background:var(--btn-hover)}
 .reviewers{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:6px}
-.reviewers li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.reviewers li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .reviewers .ra{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 9px var(--font-mono);color:#fff}
 .reviewers .ok{color:var(--success);font-size:12px;white-space:nowrap}
 .checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-muted);background:var(--bg-subtle)}
@@ -169,6 +170,23 @@ section{padding-block:40px}
 .unified .row{grid-template-columns:minmax(0,1fr)}
 .unified .side.del+.side.add{border-left:0}
 @media (max-width:640px){.note{margin-left:16px}}
+.imp-head,.irow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;padding:10px 16px}
+.imp-head{padding-block:8px;background:var(--bg-subtle);border-bottom:1px solid var(--border);font:600 11px/1.4 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted)}
+.igroup{padding:8px 16px 6px;font-size:12px;font-weight:600;color:var(--fg-muted);border-top:1px solid var(--border-muted)}
+.igroup:first-child{border-top:0}
+.irow{border-top:1px solid var(--border-muted);cursor:pointer}
+.irow:hover{background:var(--bg-subtle)}
+.irow:focus-visible{outline-offset:-2px;border-radius:0}
+.irow .lbl{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.irow .lbl::before{content:"";width:8px;height:8px;border-right:1.5px solid var(--fg-muted);border-bottom:1.5px solid var(--fg-muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.irow.open .lbl::before{transform:rotate(45deg)}
+.irow .bv,.irow .av2{justify-self:start;font:13px/22px var(--font-mono);padding:0 8px;border-radius:6px;white-space:nowrap}
+.irow .bv{background:var(--del-bg);color:var(--danger);text-decoration:line-through;text-decoration-thickness:1px}
+.irow .av2{background:var(--add-bg);color:var(--success);font-weight:600}
+.irow .note{grid-column:1/-1;display:none;margin:6px 0 2px 16px;padding:0;border:0;background:none;font:14px/1.55 var(--font-body);color:var(--fg-muted);max-width:68ch}
+.irow .note small{display:block;color:var(--fg);font-size:12px;font-weight:600;margin-bottom:2px}
+.irow.open .note{display:block}
+@media (max-width:560px){.imp-head{display:none}.irow{grid-template-columns:auto auto 1fr}.irow .lbl{grid-column:1/-1}}
 .file-foot{padding:8px 16px;border-top:1px solid var(--border-muted);font-size:12px;color:var(--fg-muted);background:var(--bg-subtle)}
 
 /* git graph */
@@ -226,7 +244,7 @@ section{padding-block:40px}
 .term-bar i{width:10px;height:10px;border-radius:50%;background:var(--border)}
 .term pre{margin:0;padding:18px 20px;font:14px/1.9 var(--font-mono);overflow-x:auto;white-space:pre}
 .term .p{color:var(--success)} .term .c{color:var(--fg-muted)} .term .s{color:var(--accent)}
-.reach{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.reach{max-width:620px}
 @media (max-width:760px){.reach{grid-template-columns:minmax(0,1fr);gap:24px}}
 .reach h2{margin:0 0 8px;font:780 clamp(28px,4.4vw,40px)/1.05 var(--font-display);font-stretch:112%;letter-spacing:-.025em}
 .reach p{margin:0 0 12px;color:var(--fg-muted);font-size:16px;max-width:46ch}
@@ -247,7 +265,7 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="av ident"></span>geek0ps</a>
+    <a class="brand" href="#top"><span class="av ident"></span>Julius Omoleye</a>
     <nav aria-label="Sections"><a href="#impact">Impact</a><a href="#skills">Skills</a><a href="#log">Career</a><a href="#contact">Contact</a></nav>
     <button class="btn btn-icon" id="theme" type="button" aria-label="Toggle colour theme"><svg class="oct" viewBox="0 0 16 16" id="themeIcon"></svg></button>
   </div>
@@ -278,44 +296,33 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
   </div>
 
   <section id="impact" class="wrap">
-    <div class="head"><h2>Impact</h2><p>Before and after, from the work itself. Click a line for the story.</p></div>
+    <div class="head"><h2>Impact</h2><p>Before and after, from the work itself. Click a row for the story.</p></div>
     <div class="file" id="diff">
-      <div class="file-head">
-        <svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></svg>
-        <span>impact.yaml</span>
-        <span class="stat"><span class="a" id="nA">+0</span> <span class="d" id="nD">−0</span></span>
-        <span class="blocks" aria-hidden="true"><i></i><i></i><i></i><i class="d"></i><i class="d"></i></span>
-        <span class="seg" role="group" aria-label="Diff view"><button type="button" data-v="split" aria-pressed="true">Split</button><button type="button" data-v="unified" aria-pressed="false">Unified</button></span>
-      </div>
-      <div class="dbody" id="dbody"></div>
+      <div class="imp-head"><span>What changed</span><span>Before</span><span>After</span></div>
+      <div id="dbody"></div>
       <div class="file-foot">Every number comes from my CV.</div>
     </div>
   </section>
 
   <section id="skills" class="wrap">
-    <div class="head"><h2>Skills review</h2><p>Every area from my CV, each with the evidence behind it.</p></div>
-    <h3 class="pr-title">Senior Platform &amp; DevOps Engineer <span>#2019</span></h3>
-    <div class="pr-sub"><span class="merged-pill"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Ready</span><span><b>geek0ps</b> wants to merge 7+ years of platform work into <code>your-team:main</code></span></div>
+    <div class="head"><h2>Skills</h2><p>Every area from my CV, with the evidence behind it.</p></div>
     <div class="mbox">
       <div class="mstep">
-        <span class="ic"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg></span>
-        <div class="mhead"><b>Changes approved</b><small>5 approving reviews from AWS and Microsoft certifications</small></div>
+        <div class="mhead"><b>Certifications</b><small>AWS and Microsoft</small></div>
         <ul class="reviewers" id="reviewers"></ul>
       </div>
       <div class="mstep">
-        <span class="ic"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg></span>
-        <div class="mhead"><b>All checks have passed</b><small id="checkCount">checks</small></div>
+        <div class="mhead"><b>Areas of expertise</b><small id="checkCount">areas</small></div>
         <ul class="checks" id="checks"></ul>
       </div>
       <div class="mstep">
-        <span class="ic"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg></span>
-        <div class="mready"><div><b>No conflicts with your stack</b><small>AWS, Azure, Kubernetes, Terraform. Authorised to work in Portugal, open to EU remote.</small></div><a class="btn btn-primary" href="#contact">Merge: get in touch</a></div>
+        <div class="mready"><div><b>Available for senior platform and DevOps roles</b><small>AWS, Azure, Kubernetes, Terraform. Authorised to work in Portugal, open to EU remote.</small></div><a class="btn btn-primary" href="#contact">Get in touch</a></div>
       </div>
     </div>
   </section>
 
   <section id="log" class="wrap">
-    <div class="head"><h2>Career</h2><p><span class="m">git log --graph</span>, newest first</p></div>
+    <div class="head"><h2>Career</h2><p>Newest first</p></div>
     <div class="log" id="gitlog">
       <svg class="lanes" id="lanes" aria-hidden="true"></svg>
     </div>
@@ -338,19 +345,11 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
           <a class="btn" href="https://github.com/geek0ps/kargo-platform-demo" target="_blank" rel="noopener">See a demo repo</a>
         </div>
       </div>
-      <div class="term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-<pre><span class="c"># for the engineers reading</span>
-<span class="p">❯</span> git remote add julius \
-    <span class="s">julius.omoleye@outlook.com</span>
-<span class="p">❯</span> git push julius <span class="s">your-platform-role</span>
-<span class="p">❯</span> <span class="caret"></span></pre>
-      </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Julius Omoleye</span><span>Styled after the tool I spend my days in.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Julius Omoleye</span><span>Braga, Portugal</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -385,47 +384,33 @@ $("#copy").addEventListener("click", () => {
 });
 $("#yr").textContent = new Date().getFullYear();
 
-/* impact diff: hunk = [title]; change = [key, before, after, where, story] */
+/* impact: [group] or [label, before, after, where, story] */
 const D = [
-  ["opsfleet · platform"],
-  ["environment_delivery", "3 weeks", "30 minutes", "Opsfleet · Backstage + Crossplane", "New environments took 3 weeks to deliver. I built a Backstage + Crossplane IDP with self-service templates and versioned, release-managed Crossplane APIs. 15 teams now provision their own."],
-  ["deployment_tickets", "30 / month", "12 / month", "Opsfleet · Argo CD + Helm", "Every service released differently, which created deployment tickets. Now there's one GitOps path for 80+ microservices."],
-  ["shared_infra_change", "2 days", "3 hours", "Opsfleet · Terraform + Terragrunt", "Terraform was duplicated across 20 repositories. I replaced it with a versioned library of 12 modules and standard Terragrunt layouts, with 60% fewer environment-specific errors."],
-  ["pipeline_run", "25 min", "9 min", "Opsfleet · GitHub Actions + Azure DevOps", "Slow pipelines delayed releases. I rebuilt CI/CD across 40 repositories."],
-  ["opsfleet · network, data, cost, incidents"],
-  ["connect_new_network", "2 days", "3 hours", "Opsfleet · Transit Gateway, Direct Connect, VPN", "Hybrid connectivity across 8 VPCs and 2 on-premises sites. The Azure environments got hybrid connectivity too."],
-  ["kafka_maintenance", "20 h / month", "6 h / month", "Opsfleet · Amazon MSK", "Self-managed Kafka brokers ate engineering time. I evaluated MSK and moved to it, at 10M+ messages a day."],
-  ["aws_compute", "$24k / month", "$18k / month", "Opsfleet · Karpenter", "Rightsized workloads and moved node provisioning to Karpenter, with p95 latency kept under 250 ms."],
-  ["incident_investigation", "50 min", "20 min", "Opsfleet · Prometheus, Grafana, Tempo", "Incidents were slow to diagnose and kept recurring. I added alerting and tracing and turned RCAs into automation and runbooks. Repeat incidents fell from 9 to 3 a quarter."],
-  ["developer_setup", "2 days", "½ day", "Opsfleet · docs + workshops", "Wrote the platform docs and ran onboarding workshops for the 15 teams."],
-  ["fastryders · monitoring"],
-  ["outage_detection", "hours later", "< 15 min", "FastRyders · CloudWatch + SNS", "Outages surfaced hours late. I built monitoring on 200+ metrics."]
+  ["Opsfleet · platform"],
+  ["Environment delivery", "3 weeks", "30 minutes", "Backstage + Crossplane", "New environments took 3 weeks to deliver. I built a Backstage + Crossplane IDP with self-service templates and versioned, release-managed Crossplane APIs. 15 teams now provision their own."],
+  ["Deployment tickets", "30 a month", "12 a month", "Argo CD + Helm", "Every service released differently, which created deployment tickets. Now there's one GitOps path for 80+ microservices."],
+  ["Shared infrastructure changes", "2 days", "3 hours", "Terraform + Terragrunt", "Terraform was duplicated across 20 repositories. I replaced it with a versioned library of 12 modules and standard Terragrunt layouts, with 60% fewer environment-specific errors."],
+  ["CI pipeline run time", "25 min", "9 min", "GitHub Actions + Azure DevOps", "Slow pipelines delayed releases. I rebuilt CI/CD across 40 repositories."],
+  ["Opsfleet · networking, data, cost and incidents"],
+  ["Connecting a new network", "2 days", "3 hours", "Transit Gateway, Direct Connect, VPN", "Hybrid connectivity across 8 VPCs and 2 on-premises sites. The Azure environments got hybrid connectivity too."],
+  ["Kafka maintenance", "20 h a month", "6 h a month", "Amazon MSK", "Self-managed Kafka brokers ate engineering time. I evaluated MSK and moved to it, at 10M+ messages a day."],
+  ["AWS compute spend", "$24k a month", "$18k a month", "Karpenter + rightsizing", "Rightsized workloads and moved node provisioning to Karpenter, with p95 latency kept under 250 ms."],
+  ["Incident investigation", "50 min", "20 min", "Prometheus, Grafana, Tempo", "Incidents were slow to diagnose and kept recurring. I added alerting and tracing and turned RCAs into automation and runbooks. Repeat incidents fell from 9 to 3 a quarter."],
+  ["New developer setup", "2 days", "½ day", "Docs + workshops", "Wrote the platform docs and ran onboarding workshops for the 15 teams."],
+  ["FastRyders · monitoring"],
+  ["Outage detection", "hours later", "under 15 min", "CloudWatch + SNS", "Outages surfaced hours late. I built monitoring on 200+ metrics."]
 ];
-const changes = D.filter(r => r.length > 1).length;
-$("#nA").textContent = "+" + changes; $("#nD").textContent = "−" + changes;
-function renderDiff(view) {
-  let ln = 0, html = "";
-  D.forEach(r => {
-    if (r.length === 1) { html += `<div class="hunk">@@ ${esc(r[0])} @@</div>`; return; }
-    ln++;
-    const [k, a, b, where, story] = r;
-    const side = (cls, sign, val) => `<div class="side ${cls}"><span class="n">${ln}</span><span class="s">${sign}</span><span class="t"><span class="k">${k}</span>: <span class="v">${esc(val)}</span></span></div>`;
-    html += `<div class="row" tabindex="0" role="button" aria-expanded="false">${side("del", "-", a)}${side("add", "+", b)}<div class="note"><small>${esc(where)}</small>${esc(story)}</div></div>`;
-  });
-  $("#dbody").innerHTML = html;
-  $("#diff").classList.toggle("unified", view === "unified");
-  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
-  const first = $(".row"); first.classList.add("open"); first.setAttribute("aria-expanded", "true");
-}
+$("#dbody").innerHTML = D.map(r => r.length === 1
+  ? `<div class="igroup">${esc(r[0])}</div>`
+  : `<div class="irow" tabindex="0" role="button" aria-expanded="false"><span class="lbl">${esc(r[0])}</span><span class="bv"><span class="sr-only">Before: </span>${esc(r[1])}</span><span class="av2"><span class="sr-only">After: </span>${esc(r[2])}</span><div class="note"><small>${esc(r[3])}</small>${esc(r[4])}</div></div>`).join("");
 const toggleRow = row => { const o = !row.classList.contains("open"); row.classList.toggle("open", o); row.setAttribute("aria-expanded", String(o)); };
-$("#dbody").addEventListener("click", e => { const r = e.target.closest(".row"); if (r) toggleRow(r); });
-$("#dbody").addEventListener("keydown", e => { const r = e.target.closest(".row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleRow(r); } });
-$(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) renderDiff(b.dataset.v); });
-renderDiff(matchMedia("(max-width: 640px)").matches ? "unified" : "split");
+toggleRow($(".irow"));
+$("#dbody").addEventListener("click", e => { const r = e.target.closest(".irow"); if (r) toggleRow(r); });
+$("#dbody").addEventListener("keydown", e => { const r = e.target.closest(".irow"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleRow(r); } });
 
 /* skills review */
 const CERTS = [["AWS Certified DevOps Engineer – Professional","DOP","#ff9900"],["AWS Certified Advanced Networking – Specialty","ANS","#8c4fff"],["AWS Certified Solutions Architect – Associate","SAA","#2e73b8"],["AWS Certified Developer – Associate","DVA","#1a9c3e"],["Microsoft Certified: Azure Fundamentals (AZ-900)","AZ","#0078d4"]];
-$("#reviewers").innerHTML = CERTS.map(([n, a, c]) => `<li><span class="ra" style="background:${c}">${a}</span><span>${esc(n)}</span><span class="ok">✓ approved</span></li>`).join("");
+$("#reviewers").innerHTML = CERTS.map(([n, a, c]) => `<li><span class="ra" style="background:${c}">${a}</span><span>${esc(n)}</span></li>`).join("");
 const SKILLS = [
   ["Platform engineering", "Backstage + Crossplane IDP: 15 teams self-serve environments in 30 minutes, with versioned, release-managed APIs", ["Backstage","Crossplane","self-service templates","ephemeral QA envs"]],
   ["Kubernetes at scale", "50+ EKS and 30+ AKS clusters across my career; led an EC2 to EKS migration; Karpenter node provisioning", ["EKS","AKS","ROSA","Helm","Karpenter","KEDA","Docker"]],
@@ -441,12 +426,12 @@ const SKILLS = [
   ["Leadership", "Led a team of 6+ engineers, onboarded 15 teams with docs and workshops, agreed DR priorities with executives, advised 30+ clients", ["team lead","workshops","RCAs","stakeholders","consulting"]]
 ];
 const CK = "M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z";
-$("#checkCount").textContent = `${SKILLS.length} successful checks`;
+$("#checkCount").textContent = `${SKILLS.length} areas`;
 $("#checks").innerHTML = SKILLS.map(([n, ev, tools]) => `<li><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="${CK}"/></svg><span class="cn"><b>${esc(n)}</b> <span>— ${esc(ev)}</span></span><span class="chips">${tools.map(t => `<span>${esc(t)}</span>`).join("")}</span></li>`).join("");
 
 /* career: job descriptions */
 const JOBS = [
-  { lane:"a", title:"Senior Platform & DevOps Engineer", org:"Opsfleet", ref:["head","HEAD → main"],
+  { lane:"a", title:"Senior Platform & DevOps Engineer", org:"Opsfleet", ref:["head","Current"],
     meta:["Remote · Israel-based cloud consultancy","Jan 2024 – present","AWS + Azure client platforms"],
     sum:"Platform engineer on long-running client engagements. I own the internal developer platform, delivery pipelines, networking, reliability and cost for the 15 product teams that build on it.",
     duties:[
@@ -465,7 +450,7 @@ const JOBS = [
     ],
     outs:[["3 weeks","30 min","environments"],["30","12","tickets / month"],["25","9 min","pipelines"],["$24k","$18k","compute / month"],["50","20 min","investigations"],["2 days","½ day","dev setup"]],
     stack:["Backstage","Crossplane","EKS","AKS","Argo CD","Helm","Terraform","Terragrunt","GitHub Actions","Azure DevOps","Karpenter","MSK","Vault","OPA","Kyverno","Prometheus","Grafana","Tempo"] },
-  { lane:"b", title:"Senior AWS DevOps Consultant", org:"Datamellon", ref:["br","part-time branch"],
+  { lane:"b", title:"Senior AWS DevOps Consultant", org:"Datamellon", ref:["br","Part-time, in parallel"],
     meta:["Remote · London, UK","Jan 2024 – Jul 2025","alongside Opsfleet"],
     sum:"Hands-on AWS consultant for 30+ clients in healthcare, fintech, logistics and e-commerce: migrations, landing zones, cost work and early generative AI.",
     duties:[
@@ -519,8 +504,8 @@ $("#gitlog").insertAdjacentHTML("beforeend", JOBS.map(j => `
   </article>`).join("") + `
   <article class="commit" data-lane="a">
     <div class="c-main">
-      <div class="c-title"><h3>Initial commit</h3><span class="ref tag">v0.1.0</span></div>
-      <div class="c-meta"><span>B.Sc. Statistics · Federal University of Agriculture, Abeokuta (FUNAAB)</span></div>
+      <div class="c-title"><h3>Education · B.Sc. Statistics</h3></div>
+      <div class="c-meta"><span>Federal University of Agriculture, Abeokuta (FUNAAB), Nigeria</span></div>
     </div>
   </article>`);
 $("#gitlog").addEventListener("click", e => {
