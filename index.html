@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julius Omoleye · geek0ps</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Julius Omoleye, Senior Platform & DevOps Engineer in Braga, Portugal. Backstage, Crossplane, Kubernetes, Terraform, AWS and Azure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +278,7 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
       <span class="status"><i></i>Open to EU remote</span>
     </div>
     <h1>I turn <del>three‑week tickets</del> into <ins>thirty‑minute self‑service</ins>.</h1>
-    <p class="lede">I own platforms end to end on <b>AWS and Azure</b>: Kubernetes, Terraform, CI/CD, hybrid networking, observability, security and cost. Most recently I built a <b>Backstage + Crossplane IDP</b> for 15 teams and <b>GitOps for 80+ microservices</b>. Before that I led a DevOps team of 6+, consulted for 30+ companies, and started out writing Python payment systems.</p>
+    <p class="lede">I own platforms end to end on <b>AWS and Azure</b>: Kubernetes, Terraform, CI/CD, hybrid networking, observability, security and cost. Most recently I built a <b>Backstage + Crossplane IDP</b> for 15 teams and <b>GitOps for 80+ microservices</b>. I was also the only DevOps engineer behind a flight-booking platform, consulted for 30+ companies, and started out writing Python payment systems.</p>
     <div class="cta">
       <a class="btn btn-primary" href="#contact">Get in touch</a>
       <a class="btn" href="https://www.linkedin.com/in/julius-omoleye" target="_blank" rel="noopener">LinkedIn</a>
@@ -290,7 +289,7 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
       <div><dt>15 teams</dt><dd>self-serve on the IDP I built</dd></div>
       <div><dt>80+ clusters</dt><dd>Kubernetes: 50+ EKS, 30+ AKS</dd></div>
       <div><dt>80+ services</dt><dd>on the GitOps platform I built</dd></div>
-      <div><dt>6+</dt><dd>engineers led as Lead DevOps</dd></div>
+      <div><dt>8 services</dt><dd>moved to EKS as the only DevOps engineer</dd></div>
       <div><dt>30+</dt><dd>companies advised as a consultant</dd></div>
     </dl>
   </div>
@@ -418,12 +417,12 @@ const SKILLS = [
   ["CI/CD & GitOps", "Argo CD for 80+ services; pipelines cut from 25 to 9 minutes across 40 repos; daily releases", ["Argo CD","GitHub Actions","Azure DevOps","Jenkins","Bitbucket Pipelines","CodePipeline"]],
   ["Cloud architecture", "AWS and Azure; Control Tower and Organizations landing zones with 8+ accounts per client", ["EKS","ECS","Lambda","Organizations","Control Tower","AKS","Event Hubs","Azure SQL","Storage Accounts"]],
   ["Networking", "Hybrid connectivity across 8 VPCs and 2 on-prem sites: new networks in 3 hours instead of 2 days", ["Transit Gateway","Direct Connect","Site-to-Site VPN","CloudFront","LB Controller","ExternalDNS"]],
-  ["Observability & reliability", "Investigations 50 → 20 min, repeat incidents 9 → 3 a quarter, warm-standby DR with 60% faster recovery", ["Prometheus","Grafana","Alertmanager","Tempo","Loki","ELK","Datadog","CloudWatch"]],
+  ["Observability & reliability", "Investigations 50 → 20 min, repeat incidents 9 → 3 a quarter", ["Prometheus","Grafana","Alertmanager","Tempo","Loki","ELK","Datadog","CloudWatch"]],
   ["Security & DevSecOps", "Secure by default: image scanning, secrets in Vault, policy-as-code guardrails, least-privilege IAM", ["Vault","OPA","Kyverno","SonarQube","IRSA","External Secrets","multi-account guardrails"]],
   ["FinOps", "AWS compute $24k → $18k a month with p95 under 250 ms; client cloud spend down 30% on average", ["rightsizing","Savings Plans","Reserved Instances","Karpenter","scheduling"]],
   ["Data & streaming", "Moved self-managed Kafka to MSK at 10M+ messages a day: upkeep 20 → 6 hours a month", ["Kafka","Strimzi","Amazon MSK","Event Hubs","Cassandra (K8ssandra)","PostgreSQL","Redis"]],
   ["Software engineering", "Idempotent Django payment gateway for thousands of daily users; RAG systems on Amazon Bedrock", ["Python","Django","Flask","Bash","PowerShell","Bedrock"]],
-  ["Leadership", "Led a team of 6+ engineers, onboarded 15 teams with docs and workshops, agreed DR priorities with executives, advised 30+ clients", ["team lead","workshops","RCAs","stakeholders","consulting"]]
+  ["Leadership", "Onboarded 15 teams with docs and workshops, advised 30+ clients", ["workshops","RCAs","stakeholders","consulting"]]
 ];
 const CK = "M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z";
 $("#checkCount").textContent = `${SKILLS.length} areas`;
@@ -461,19 +460,27 @@ const JOBS = [
     ],
     outs:[["","−25%","infra cost per migration"],["","−30%","avg client spend"],["","30+","clients"]],
     stack:["ECS","EKS","Lambda","API Gateway","DynamoDB","Control Tower","Organizations","Bedrock","Savings Plans"] },
-  { lane:"a", fork:true, title:"Lead DevOps Engineer", org:"Tramango", ref:null,
-    meta:["Lagos, Nigeria · flight-booking platform","Jan 2022 – Dec 2023","led a team of 6+"],
-    sum:"Led the DevOps team and owned the infrastructure behind a flight-booking platform, from the AWS foundation to disaster recovery.",
+  { lane:"a", fork:true, title:"DevOps Engineer", org:"Tramango", ref:null,
+    meta:["Lagos, Nigeria · flight-booking platform","Mar 2023 – Dec 2024","part-time from Jan 2024, alongside Opsfleet"],
+    sum:"The only DevOps engineer behind a flight-booking platform, working with three other engineers. I owned the infrastructure, from the AWS accounts to releases and monitoring.",
     duties:[
-      "<b>Led a team of 6+ engineers</b> and set the direction for infrastructure and delivery.",
-      "Containerised every production app and <b>led the move from EC2 to EKS</b>.",
-      "Built the <b>cloud foundation</b>: multi-account AWS Organizations with Terraform/Terragrunt IaC.",
-      "Built <b>Jenkins, Terraform and Ansible pipelines</b> for apps and infrastructure and moved the team to daily releases.",
-      "<b>Agreed recovery priorities with executives</b> and delivered warm-standby DR with automated replication and IaC.",
+      "Designed and built the <b>move from a single EC2 server to eight backend services on EKS</b>.",
+      "Built the <b>cloud foundation</b>: multi-account AWS Organizations with Terraform.",
+      "Built the <b>GitHub Actions, Argo CD and Helm release pipeline</b>, replacing direct changes to production.",
+      "<b>Planned and costed a standby disaster recovery environment</b> on a second EKS cluster.",
       "Hardened Kubernetes workloads with <b>liveness/readiness probes, resource quotas and HPA policies</b>."
     ],
-    outs:[["","+50%","scalability"],["","−35%","API response"],["","−35%","infra cost"],["","−80%","provisioning effort"],["","−60%","recovery time"],["","−45%","incidents"]],
-    stack:["EKS","Docker","Terraform","Terragrunt","Jenkins","Ansible","AWS Organizations","HPA"] },
+    outs:[["","−35%","API response"],["","−80%","provisioning effort"],["","−45%","incidents"]],
+    stack:["EKS","Docker","Terraform","GitHub Actions","Argo CD","Helm","AWS Organizations","HPA"] },
+  { lane:"a", title:"Open Source Contributor", org:"Center for Translational Data Science, University of Chicago", ref:null,
+    meta:["Remote","Jun 2022 – Feb 2023","Google Summer of Code 2022"],
+    sum:"Selected for Google Summer of Code to rebuild the documentation site for the Genomic Data Commons, a free platform that shares cancer genomic data with researchers worldwide. My mentor asked me to continue after the programme ended.",
+    duties:[
+      "Built a <b>static site generator in Python</b> that turns Markdown into the documentation website, designed to replace an ageing tool.",
+      "Passed the programme: <a href=\"https://summerofcode.withgoogle.com/archive/2022/projects/y4Mk5bM9\" target=\"_blank\" rel=\"noopener\">official project record</a> and <a href=\"https://github.com/geek0ps/Docsite-Revamp\" target=\"_blank\" rel=\"noopener\">source code</a>."
+    ],
+    outs:[],
+    stack:["Python","Jinja","Markdown","HTML","CSS","JavaScript"] },
   { lane:"a", title:"Software Engineer (DevOps)", org:"FastRyders", ref:null,
     meta:["Lagos, Nigeria","Jan 2019 – Jan 2022"],
     sum:"Backend and DevOps engineer on a payments product. I wrote the gateway, then moved it to AWS and made it observable.",
@@ -496,8 +503,8 @@ $("#gitlog").insertAdjacentHTML("beforeend", JOBS.map(j => `
       <div class="c-label">What I owned</div>
       <ul class="c-body${j.duties.length > 6 ? " more" : ""}">${j.duties.map(d => `<li>${d}</li>`).join("")}</ul>
       ${j.duties.length > 6 ? `<button class="c-toggle" type="button" aria-expanded="false">Show ${j.duties.length - 6} more</button>` : ""}
-      <div class="c-label">Results</div>
-      <div class="outs">${j.outs.map(out).join("")}</div>
+      ${j.outs.length ? `<div class="c-label">Results</div>
+      <div class="outs">${j.outs.map(out).join("")}</div>` : ""}
       <div class="c-label">Stack</div>
       <div class="c-stack">${j.stack.map(t => `<span>${esc(t)}</span>`).join("")}</div>
     </div>
